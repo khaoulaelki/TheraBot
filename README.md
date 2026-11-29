@@ -18,6 +18,7 @@ This project is not a medical service or a substitute for professional mental he
 - Pytest – Automated testing
 - Ruff – Static code analysis and code formatting
 - pre-commit – Automated code quality checks before commits
+- pdoc – Python API reference documentation generator
 
 ## 3. Project Structure
 
@@ -28,9 +29,12 @@ TheraBot/
 ├── frontend.py
 ├── tests/
 │   └── test_app.py
+├── docs/
+│   └── reference/
 ├── pyproject.toml
 ├── uv.lock
 ├── .pre-commit-config.yaml
+├── LICENSE
 ├── README.md
 └── .gitignore
 ```
@@ -184,7 +188,31 @@ uv run python app.py
 
 The application uses Python's standard logging module and does not require an additional logging dependency.
 
-## 11. Run the Application
+## 11. Reference Documentation
+
+TheraBot uses [pdoc](https://pdoc.dev/) to generate API reference documentation from Python docstrings.
+
+### Generate the documentation
+
+Run:
+
+```bash
+uv run pdoc --output-dir docs/reference app chatbot frontend
+```
+
+The generated HTML documentation is stored in:
+
+```text
+docs/reference/
+```
+
+Open the generated `index.html` file in a browser to browse the API documentation.
+
+### Documentation source
+
+The documentation is generated from the docstrings and documented Python modules in the project.
+
+## 12. Run the Application
 
 Start the Flask backend:
 
@@ -202,7 +230,7 @@ Open the local URL displayed by Streamlit in your browser.
 
 The first chatbot startup may require an internet connection to download the pre-trained DialoGPT-small model.
 
-## 12. Dependency Management
+## 13. Dependency Management
 
 - `pyproject.toml`: project metadata and dependencies.
 - `uv.lock`: exact resolved dependency versions.
