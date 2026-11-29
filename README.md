@@ -16,6 +16,7 @@ This project is not a medical service or a substitute for professional mental he
 - PyTorch – Deep learning framework
 - Requests – HTTP communication
 - Pytest – Automated testing
+- Ruff – Static code analysis and code formatting
 
 ## 3. Project Structure
 
@@ -75,7 +76,44 @@ Check the Python source files for syntax errors:
 uv run python -m compileall -q app.py chatbot.py frontend.py
 ```
 
-## 8. Run the Application
+## 8. Static Code Analysis
+
+TheraBot uses [Ruff](https://docs.astral.sh/ruff/) for static code analysis and code formatting.
+
+### Configuration
+
+Ruff is configured in `pyproject.toml`:
+
+- Line length: 88 characters.
+- Target Python version: 3.13.
+- Enabled linting rules: E, F, I and B.
+
+### Run static analysis
+
+Check the source code for linting issues:
+
+```bash
+uv run ruff check .
+```
+
+### Check code formatting
+
+Verify that the source files follow the configured formatting rules:
+
+```bash
+uv run ruff format --check .
+```
+
+### Automatically fix issues
+
+Automatically fix supported linting issues and format the source files:
+
+```bash
+uv run ruff check . --fix
+uv run ruff format .
+```
+
+## 9. Run the Application
 
 Start the Flask backend:
 
@@ -93,7 +131,7 @@ Open the local URL displayed by Streamlit in your browser.
 
 The first chatbot startup may require an internet connection to download the pre-trained DialoGPT-small model.
 
-## 9. Dependency Management
+## 10. Dependency Management
 
 - `pyproject.toml`: project metadata and dependencies.
 - `uv.lock`: exact resolved dependency versions.

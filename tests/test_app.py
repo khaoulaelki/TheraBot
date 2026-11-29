@@ -1,4 +1,3 @@
-
 import importlib
 import sys
 import types
@@ -29,20 +28,14 @@ def client(monkeypatch):
 
 
 def test_stress_message(client):
-    response = client.post(
-        "/chat",
-        json={"message": "I feel stressed"}
-    )
+    response = client.post("/chat", json={"message": "I feel stressed"})
 
     assert response.status_code == 200
     assert "stressed" in response.json["reply"]
 
 
 def test_default_chatbot_response(client):
-    response = client.post(
-        "/chat",
-        json={"message": "Hello"}
-    )
+    response = client.post("/chat", json={"message": "Hello"})
 
     assert response.status_code == 200
     assert response.json["reply"] == "Mock chatbot response"

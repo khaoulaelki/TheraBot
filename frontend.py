@@ -1,5 +1,5 @@
-import streamlit as st
 import requests
+import streamlit as st
 
 st.title("Welcome to your AI therapist")
 st.write("Are you feeling OK? Feel free I can help you")
