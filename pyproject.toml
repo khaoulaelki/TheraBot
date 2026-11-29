@@ -21,6 +21,7 @@ only-include = ["app.py", "chatbot.py", "frontend.py"]
 
 [dependency-groups]
 dev = [
+    "pre-commit>=4.7.0",
     "pytest>=9.2.0",
     "ruff>=0.17.6",
 ]

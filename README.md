@@ -112,8 +112,41 @@ Automatically fix supported linting issues and format the source files:
 uv run ruff check . --fix
 uv run ruff format .
 ```
+## 9. Pre-commit Hooks
 
-## 9. Run the Application
+TheraBot uses [pre-commit](https://pre-commit.com/) to automatically run code quality checks before each Git commit.
+
+### Configuration
+
+The hooks are configured in `.pre-commit-config.yaml`.
+
+The configuration includes:
+- Ruff: checks code quality and automatically fixes supported issues.
+- Ruff Format: formats Python source files.
+
+### Installation
+
+Install the development dependencies:
+
+```bash
+uv sync --locked --all-groups
+```
+
+Install the Git hooks:
+
+```bash
+uv run pre-commit install
+```
+
+### Run hooks manually
+
+Run the hooks on all tracked files:
+
+```bash
+uv run pre-commit run --all-files
+```
+
+## 10. Run the Application
 
 Start the Flask backend:
 
@@ -131,7 +164,7 @@ Open the local URL displayed by Streamlit in your browser.
 
 The first chatbot startup may require an internet connection to download the pre-trained DialoGPT-small model.
 
-## 10. Dependency Management
+## 11. Dependency Management
 
 - `pyproject.toml`: project metadata and dependencies.
 - `uv.lock`: exact resolved dependency versions.
