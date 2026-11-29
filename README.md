@@ -17,6 +17,7 @@ This project is not a medical service or a substitute for professional mental he
 - Requests – HTTP communication
 - Pytest – Automated testing
 - Ruff – Static code analysis and code formatting
+- pre-commit – Automated code quality checks before commits
 
 ## 3. Project Structure
 
@@ -29,6 +30,7 @@ TheraBot/
 │   └── test_app.py
 ├── pyproject.toml
 ├── uv.lock
+├── .pre-commit-config.yaml
 ├── README.md
 └── .gitignore
 ```
@@ -66,7 +68,15 @@ Run the automated tests with:
 uv run pytest
 ```
 
-The tests verify the Flask chat endpoint, including predefined responses and the fallback chatbot call. The AI model is mocked in the tests to avoid loading it during test execution.
+The tests verify the Flask chat endpoint, including:
+
+- Predefined empathetic responses.
+- Default chatbot responses.
+- Empty message validation.
+- Invalid request validation.
+- Chatbot failure handling.
+
+The AI model is mocked in the tests to avoid loading it during test execution.
 
 ## 7. Code Verification
 
@@ -112,6 +122,7 @@ Automatically fix supported linting issues and format the source files:
 uv run ruff check . --fix
 uv run ruff format .
 ```
+
 ## 9. Pre-commit Hooks
 
 TheraBot uses [pre-commit](https://pre-commit.com/) to automatically run code quality checks before each Git commit.
@@ -121,6 +132,7 @@ TheraBot uses [pre-commit](https://pre-commit.com/) to automatically run code qu
 The hooks are configured in `.pre-commit-config.yaml`.
 
 The configuration includes:
+
 - Ruff: checks code quality and automatically fixes supported issues.
 - Ruff Format: formats Python source files.
 
@@ -146,7 +158,33 @@ Run the hooks on all tracked files:
 uv run pre-commit run --all-files
 ```
 
-## 10. Run the Application
+## 10. Logging
+
+TheraBot uses Python's built-in `logging` module to record relevant application events and errors.
+
+The logging configuration is defined in `app.py`. Log messages include timestamps, logger names, severity levels, and descriptions of application events.
+
+### Logging levels
+
+The application uses the following logging levels:
+
+- **DEBUG**: Records internal application events, such as selecting a predefined response or calling the chatbot model.
+- **INFO**: Records normal application events, such as backend startup and incoming chat requests.
+- **WARNING**: Reports unexpected but recoverable situations, such as invalid or empty user messages and empty chatbot responses.
+- **ERROR**: Records chatbot response generation failures, including exception details.
+- **CRITICAL**: Reports critical backend startup failures.
+
+### View logs
+
+Logs are displayed in the console when the backend is running:
+
+```bash
+uv run python app.py
+```
+
+The application uses Python's standard logging module and does not require an additional logging dependency.
+
+## 11. Run the Application
 
 Start the Flask backend:
 
@@ -164,7 +202,7 @@ Open the local URL displayed by Streamlit in your browser.
 
 The first chatbot startup may require an internet connection to download the pre-trained DialoGPT-small model.
 
-## 11. Dependency Management
+## 12. Dependency Management
 
 - `pyproject.toml`: project metadata and dependencies.
 - `uv.lock`: exact resolved dependency versions.

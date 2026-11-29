@@ -1,6 +1,16 @@
+import logging
+
 from flask import Flask, jsonify, request
 
 from chatbot import chat_with_bot
+
+# Configure application logging
+logging.basicConfig(
+    level=logging.DEBUG,
+    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+)
+
+logger = logging.getLogger(__name__)
 
 app = Flask(__name__)
 chat_history_ids = None
@@ -37,26 +47,54 @@ empathy_lookup = {
         "Remember, even small steps count. "
         "Celebrate little victories and be kind to yourself."
     ),
-    # You can add more triggers and responses as needed.
 }
 
 
 @app.route("/chat", methods=["POST"])
 def chat():
     global chat_history_ids
-    user_msg = request.json.get("message").lower()
 
-    # Check for negative keyword triggers
-    for key in empathy_lookup:
+    data = request.get_json(silent=True)
+
+    if not isinstance(data, dict) or not isinstance(data.get("message"), str):
+        logger.warning("Received an invalid chat request.")
+        return jsonify({"error": "A valid message is required."}), 400
+
+    user_msg = data["message"].strip().lower()
+
+    if not user_msg:
+        logger.warning("Received an empty chat message.")
+        return jsonify({"error": "Message cannot be empty."}), 400
+
+    logger.info("Received a chat request.")
+
+    # Check for predefined responses
+    for key, response in empathy_lookup.items():
         if key in user_msg:
-            return jsonify({"reply": empathy_lookup[key]})
+            logger.debug("Predefined response selected for trigger '%s'.", key)
+            return jsonify({"reply": response})
 
-    # Default to chatbot model if no keyword matched
-    reply, chat_history_ids = chat_with_bot(user_msg, chat_history_ids)
-    if not reply.strip():
-        reply = "I'm here to listen whenever you want to share."
-    return jsonify({"reply": reply})
+    # Generate a response using the chatbot model
+    logger.debug("No predefined trigger matched. Calling the chatbot model.")
+
+    try:
+        reply, chat_history_ids = chat_with_bot(user_msg, chat_history_ids)
+
+        if not reply.strip():
+            logger.warning("The chatbot returned an empty response.")
+            reply = "I'm here to listen whenever you want to share."
+
+        return jsonify({"reply": reply})
+
+    except Exception:
+        logger.exception("Chatbot response generation failed.")
+        return jsonify({"error": "Unable to generate a response."}), 500
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    try:
+        logger.info("Starting the TheraBot backend.")
+        app.run(debug=True)
+    except Exception:
+        logger.critical("The TheraBot backend failed to start.", exc_info=True)
+        raise
