@@ -6,6 +6,15 @@ model = AutoModelForCausalLM.from_pretrained("microsoft/DialoGPT-small")
 
 
 def chat_with_bot(user_input, chat_history_ids=None):
+    """Generate a conversational response using the DialoGPT model.
+
+    Args:
+        user_input (str): The latest message submitted by the user.
+        chat_history_ids: Token IDs representing the previous conversation.
+
+    Returns:
+        tuple: The generated response and updated conversation history.
+    """
     new_input_ids = tokenizer.encode(
         user_input + tokenizer.eos_token, return_tensors="pt"
     )

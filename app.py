@@ -52,6 +52,14 @@ empathy_lookup = {
 
 @app.route("/chat", methods=["POST"])
 def chat():
+    """Process a chat request and return the chatbot response.
+
+    Validates the incoming message, checks for predefined empathetic
+    responses, and calls the chatbot model when no trigger matches.
+
+    Returns:
+        A JSON response containing the chatbot reply or an error.
+    """
     global chat_history_ids
 
     data = request.get_json(silent=True)

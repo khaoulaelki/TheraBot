@@ -1,3 +1,5 @@
+"""Streamlit frontend for interacting with the TheraBot chatbot."""
+
 import requests
 import streamlit as st
 
@@ -10,7 +12,10 @@ if "chat_history" not in st.session_state:
 user_input = st.text_input("You:", key="input")
 
 if st.button("Send") and user_input:
-    response = requests.post("http://localhost:5000/chat", json={"message": user_input})
+    response = requests.post(
+        "http://localhost:5000/chat",
+        json={"message": user_input},
+    )
     st.session_state.chat_history.append(("You", user_input))
     bot_reply = response.json()["reply"]
     st.session_state.chat_history.append(("Bot", bot_reply))
