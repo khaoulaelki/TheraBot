@@ -19,6 +19,9 @@ This project is not a medical service or a substitute for professional mental he
 - Ruff – Static code analysis and code formatting
 - pre-commit – Automated code quality checks before commits
 - pdoc – Python API reference documentation generator
+- Gunicorn – Production WSGI server for the Flask backend
+- Docker – Containerization
+- Docker Compose – Multi-container orchestration
 
 ## 3. Project Structure
 
@@ -31,7 +34,12 @@ TheraBot/
 │   └── test_app.py
 ├── docs/
 │   └── reference/
+├── Dockerfile.backend
+├── Dockerfile.frontend
+├── docker-compose.yml
+├── .dockerignore
 ├── pyproject.toml
+├── requirements.txt
 ├── uv.lock
 ├── .pre-commit-config.yaml
 ├── LICENSE
@@ -212,7 +220,7 @@ Open the generated `index.html` file in a browser to browse the API documentatio
 
 The documentation is generated from the docstrings and documented Python modules in the project.
 
-## 12. Run the Application
+## 12. Run the Application Locally
 
 Start the Flask backend:
 
@@ -236,3 +244,97 @@ The first chatbot startup may require an internet connection to download the pre
 - `uv.lock`: exact resolved dependency versions.
 - `uv sync --locked --all-groups`: reproducible dependency installation, including development dependencies.
 - `uv build`: package generation.
+
+## 14. Run TheraBot with Docker Compose
+
+### Prerequisites
+
+- Docker Desktop installed and running.
+- Docker Compose available.
+
+### Architecture
+
+TheraBot uses two Docker containers:
+
+- **Backend:** Flask REST API served by Gunicorn on port `5000`.
+- **Frontend:** Streamlit application on port `8501`.
+
+Docker Compose creates an internal network that allows the frontend to communicate with the backend using its service name (`backend`).
+
+The backend uses a named Docker volume (`model-cache`) to persist the downloaded Hugging Face model, avoiding repeated downloads when the containers are restarted.
+
+### Build and Run
+
+Clone the repository:
+
+```bash
+git clone https://github.com/khaoulaelki/TheraBot.git
+cd TheraBot
+```
+
+Build the Docker images:
+
+```bash
+docker compose build
+```
+
+Start the application:
+
+```bash
+docker compose up -d
+```
+
+Check the container status:
+
+```bash
+docker compose ps
+```
+
+Both containers should be running:
+
+- Backend API: http://localhost:5000
+- Frontend: http://localhost:8501
+
+Open the frontend in your browser:
+
+http://localhost:8501
+
+### Useful Docker Commands
+
+Check running containers:
+
+```bash
+docker compose ps
+```
+
+View logs from both services:
+
+```bash
+docker compose logs
+```
+
+View backend logs:
+
+```bash
+docker compose logs backend
+```
+
+View frontend logs:
+
+```bash
+docker compose logs frontend
+```
+
+Stop the application:
+
+```bash
+docker compose down
+```
+
+Stop the application and remove the model cache:
+
+```bash
+docker compose down -v
+```
+
+**Note:** The first backend startup downloads the DialoGPT-small model from Hugging Face. Internet access is required for the initial download. The named Docker volume preserves the model cache across container restarts unless it is explicitly removed.

@@ -1,0 +1,28 @@
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: therabot-backend
+    ports:
+      - "5000:5000"
+    environment:
+      HF_HOME: /models/huggingface
+    volumes:
+      - model-cache:/models/huggingface
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: therabot-frontend
+    ports:
+      - "8501:8501"
+    environment:
+      BACKEND_URL: http://backend:5000
+    depends_on:
+      - backend
+
+volumes:
+  model-cache:

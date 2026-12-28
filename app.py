@@ -102,7 +102,11 @@ def chat():
 if __name__ == "__main__":
     try:
         logger.info("Starting the TheraBot backend.")
-        app.run(debug=True)
+        app.run(
+            host="0.0.0.0",
+            port=5000,
+            debug=False,
+        )
     except Exception:
         logger.critical("The TheraBot backend failed to start.", exc_info=True)
         raise
