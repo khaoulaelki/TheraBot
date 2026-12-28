@@ -68,6 +68,19 @@ jobs:
       - name: Build distribution packages
         run: uv build
 
+      - name: Generate test report
+        run: |
+          mkdir -p reports
+          uv run pytest -v --junitxml=reports/pytest-report.xml
+
+      - name: Generate Ruff analysis report
+        run: |
+          uv run ruff check . --output-format=json > reports/ruff-report.json
+
+      - name: Generate Ruff formatting report
+        run: |
+          uv run ruff format --check . > reports/ruff-format-report.txt 2>&1
+
       - name: Generate changelog
         id: changelog
         shell: bash
@@ -95,7 +108,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RELEASE_NOTES: ${{ steps.changelog.outputs.body }}
         run: |
-          gh release create "$GITHUB_REF_NAME" dist/* \
+          gh release create "$GITHUB_REF_NAME" dist/* reports/* \
             --verify-tag \
             --title "TheraBot $GITHUB_REF_NAME" \
             --notes "$RELEASE_NOTES"
