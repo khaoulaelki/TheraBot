@@ -1,6 +1,6 @@
 flask
 transformers
-torch
 streamlit
 requests
 gunicorn
+prometheus-client

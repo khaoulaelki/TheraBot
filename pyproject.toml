@@ -12,6 +12,7 @@ dependencies = [
     "torch",
     "streamlit",
     "requests",
+    "prometheus-client>=0.27.0",
 ]
 [build-system]
 requires = ["hatchling"]
